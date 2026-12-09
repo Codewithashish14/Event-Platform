@@ -1,0 +1,42 @@
+{
+    "id": 1,
+    "name": "TechFest 2027",
+    "slug": "techfest-2027",
+    "description": "A big tech festival",
+    "category": "Conference",
+    "date": "2027-03-15",
+    "startTime": "09:30",
+    "endTime": "17:00",
+    "mode": "offline",
+    "venue": "Main Auditorium",
+    "organizerName": "Tech Club",
+    "contactEmail": "club@test.com",
+    "contactPhone": "9876543210",
+    "bannerUrl": "",
+    "logoUrl": "",
+    "status": "published",
+    "landingPage": {
+        "template": "classic",
+        "heading": "Welcome to TechFest",
+        "tagline": "Learn. Build. Connect.",
+        "bannerUrl": "",
+        "theme": { "primaryColor": "#4f46e5", "backgroundColor": "#ffffff", "textColor": "#1f2937", "fontFamily": "Arial, sans-serif" },
+        "sections": [
+            { "type": "about", "title": "About the Event", "content": { "text": "Two days of talks.", "highlights": ["Free food", "Workshops"] } },
+            { "type": "schedule", "title": "Event Schedule", "content": { "items": [{ "time": "10:00 AM", "title": "Keynote", "description": "Opening talk" }] } },
+            { "type": "faqs", "title": "FAQs", "content": { "items": [{ "question": "Is it free?", "answer": "Yes" }] } },
+            { "type": "speakers", "title": "Speakers / Guests", "content": { "items": [] } }
+        ]
+    },
+    "formFields": [
+        { "id": 1, "label": "Full Name", "type": "text", "required": true, "options": [] },
+        { "id": 2, "label": "Email", "type": "email", "required": true, "options": [] },
+        { "id": 3, "label": "Year", "type": "dropdown", "required": false, "options": ["1st", "2nd"] },
+        { "id": 4, "label": "Interests", "type": "checkbox", "required": false, "options": ["AI", "Web"] }
+    ],
+    "ticketCategories": [
+        { "id": 10, "name": "General", "quantity": 5, "registered": 5, "remaining": 0 },
+        { "id": 11, "name": "Student Pass", "quantity": 20, "registered": 3, "remaining": 17 }
+    ],
+    "registration": { "isOpen": true, "message": "", "seatsRemaining": 17, "startDate": null, "endDate": null }
+}
