@@ -19,8 +19,12 @@ const requireAuth = asyncHandler(async (req, res, next) => {
         throw new AppError(401, "Your session has expired. Please log in again.");
     }
 
+    // Admin tokens must never work on organization routes
+    if (payload.role !== "organization") throw new AppError(401, "Please log in to continue.");
+
     const organization = await Organization.findByPk(payload.id);
     if (!organization) throw new AppError(401, "Account not found. Please log in again.");
+    if (!organization.isActive) throw new AppError(403, "Your account has been deactivated. Please contact the platform admin.");
 
     req.organization = organization;
     next();

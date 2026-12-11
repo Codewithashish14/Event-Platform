@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { apiRequest } from "../utils/api";
 import { imageUrl } from "../utils/formatters";
+import FilePicker from "./FilePicker";
 
 // Choose an image -> upload it to the server -> give the saved address back through onChange
 const ImageUpload = ({ label, value, onChange }) => {
@@ -43,15 +44,14 @@ const ImageUpload = ({ label, value, onChange }) => {
                 </div>
             )}
 
-            <input
-                type="file"
+            <FilePicker
+                label={label}
+                buttonText={value ? "Change image" : "Choose image"}
                 accept="image/*"
-                aria-label={label}
-                onChange={handleFileChange}
                 disabled={uploading}
-                className="text-sm"
+                onChange={handleFileChange}
+                fileName={uploading ? "Uploading..." : value ? "Image uploaded" : ""}
             />
-            {uploading && <p className="text-sm text-gray-500 mt-1">Uploading...</p>}
             {error && <p className="text-red-600 text-sm mt-1">{error}</p>}
         </div>
     );

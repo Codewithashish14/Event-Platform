@@ -43,6 +43,12 @@ const EventManage = () => {
                 <StatusBadge status={event.status} />
             </div>
 
+            {event.takenDown && (
+                <Alert type="error">
+                    This event was taken down by the platform admin and is hidden from the public. Reason: {event.takedownReason}
+                </Alert>
+            )}
+
             <nav className="flex flex-wrap gap-2 border-b border-gray-200 mb-6">
                 {TABS.map((tab) => (
                     <NavLink

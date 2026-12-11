@@ -4,6 +4,7 @@
   "description": "React app for the Event Management & Registration Platform",
   "scripts": {
     "start": "parcel index.html",
+    "dev": "parcel index.html",
     "build": "parcel build index.html",
     "test": "jest",
     "watch-test": "jest --watch"

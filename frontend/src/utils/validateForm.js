@@ -36,6 +36,7 @@ export const validateEventForm = (values) => {
     if (!values.organizerName.trim()) errors.organizerName = "Organizer name is required.";
     if (!isEmail(values.contactEmail)) errors.contactEmail = "Please enter a valid contact email.";
     if (values.contactPhone && !isPhone(values.contactPhone)) errors.contactPhone = "Please enter a valid phone number.";
+    if (values.videoUrl && !/^https?:\/\/\S+$/.test(values.videoUrl)) errors.videoUrl = "Enter a full link starting with https://";
     return errors;
 };
 
@@ -54,6 +55,17 @@ export const validateAnswers = (formFields, answers) => {
         if (field.type === "email" && !isEmail(value)) errors[field.id] = "Please enter a valid email address.";
         if (field.type === "phone" && !isPhone(value)) errors[field.id] = "Please enter a valid phone number (7 to 15 digits).";
         if (field.type === "number" && isNaN(Number(value))) errors[field.id] = `${field.label} must be a number.`;
+
+        // Optional rules set by the organizer
+        const rules = field.validation || {};
+        if (field.type === "number" && !isNaN(Number(value))) {
+            if (rules.min !== undefined && Number(value) < rules.min) errors[field.id] = `${field.label} must be at least ${rules.min}.`;
+            if (rules.max !== undefined && Number(value) > rules.max) errors[field.id] = `${field.label} must be at most ${rules.max}.`;
+        }
+        if (field.type === "text" || field.type === "textarea") {
+            if (rules.minLength !== undefined && value.length < rules.minLength) errors[field.id] = `${field.label} must be at least ${rules.minLength} characters.`;
+            if (rules.maxLength !== undefined && value.length > rules.maxLength) errors[field.id] = `${field.label} must be at most ${rules.maxLength} characters.`;
+        }
     }
 
     return errors;

@@ -1,14 +1,17 @@
 # Event Management & Registration Platform
 
-A full-stack event management platform that allows organizations to create and manage events, build public event landing pages without writing code, collect free registrations, and manage participants through a centralized dashboard.
+A full-stack event management platform that enables organizations to create and manage events, build professional public landing pages without writing code, collect free registrations through customizable forms, and manage participants through a centralized dashboard.
 
-## 🚀 Features
+The platform also includes a dedicated admin panel for managing organizations and monitoring events across the platform.
+
+## 🚀 Key Features
 
 ### 1. Organization Management
-- Organization sign-up with logo upload.
+- Organization registration with logo upload.
 - Secure login and logout using JWT authentication.
 - Organization-specific dashboard.
 - Server-side data isolation between organizations.
+- Account activation and deactivation managed by the platform administrator.
 
 ### 2. Dashboard
 - Overview of total events and registrations.
@@ -16,18 +19,27 @@ A full-stack event management platform that allows organizations to create and m
 - Upcoming events.
 - Recent participant registrations.
 - Quick access to event creation.
+- Event statistics and registration insights.
 
 ### 3. Event Management
 - Step-by-step event creation (3 steps).
 - Event banner and logo uploads.
+- Multiple event images with gallery support.
+- Promotional video integration (YouTube and Vimeo).
 - Publish, unpublish, cancel, and edit events.
 - Registration opening and closing controls.
 - Public event URLs with readable slugs.
 
 ### 4. Landing Page Builder
-Create customized event landing pages without writing code.
 
-- One ready-to-use landing page template.
+Build professional event landing pages without writing code.
+
+**Three ready-to-use templates:**
+- Classic
+- Modern
+- Minimal
+
+**Customization options:**
 - Custom heading and tagline.
 - Banner image upload.
 - Customizable colors and fonts.
@@ -39,43 +51,109 @@ Create customized event landing pages without writing code.
   - Venue
   - FAQs
   - Contact
-- Add, remove, and reorder sections.
-- Preview before publishing.
+- Additional Gallery and Promotional Video sections.
+- Add, remove, and reorder sections using drag-and-drop.
+- Up/down buttons as an alternative for reordering.
+- Live preview before publishing.
+
+**Public landing page experience:**
+- Sticky navigation menu.
+- Hero section with countdown timer.
+- Event key facts.
+- Timeline-based schedule.
+- Speaker cards.
+- FAQ accordion.
+- Google Maps location link.
+- Responsive design for mobile, tablet, and desktop.
 
 ### 5. Registration Form Builder
-- Nine supported field types.
+- 10 supported field types:
+  - Short text
+  - Long text
+  - Email
+  - Phone
+  - Number
+  - Dropdown
+  - Radio
+  - Checkbox
+  - Date
+  - File upload
 - Custom field options.
 - Required and optional fields.
 - Ready-made fields (college, branch, year, company, etc.).
+- Drag-and-drop field ordering.
+- Custom validation rules:
+  - Minimum and maximum text length.
+  - Minimum and maximum number range.
 - Client-side and server-side validation.
 
-### 6. Ticket & Registration Management
+### 6. Ticket & Capacity Management
 - Create multiple ticket categories.
-- Set quantities for each category.
-- Configure event registration limits.
-- Set registration start and end dates.
+- Configure quantities for individual categories.
+- Set overall event registration limits.
+- Configure registration start and end dates.
 - Display remaining seats on public event pages.
-- Automatically close registrations when the event is full or the registration period ends.
+- Automatically stop registrations when capacity is reached or the registration period ends.
 
-### 7. Public Event Pages
+### 7. Public Event Pages & Publishing
 - Shareable event URLs (e.g. `/event/techfest-2027`).
 - Public event landing pages.
+- Publish and unpublish events.
+- Open and close registrations.
 - Free participant registration.
-- Unique registration IDs (`REG-XXXXXXXX`).
-- Registration confirmation page.
-- Confirmation emails.
+- Registration availability and remaining seat information.
 
-### 8. Participant Management
+### 8. Participant Registration & Tickets
+- Unique registration IDs (`REG-XXXXXXXX`).
+- Save custom registration form answers.
+- Registration confirmation page.
+- Automated confirmation emails.
+- QR-code ticket displayed on the confirmation page.
+- Downloadable PDF ticket containing the QR code.
+
+### 9. Participant Management
 - View all registered participants.
+- View individual registration details.
 - Search by name, email, or phone.
 - Filter by ticket category and date range.
-- View individual registration details.
+- View statistics for individual ticket categories.
+- Registrations-over-time analytics chart.
 - Export participant data as CSV.
-- Cancel and manage events.
+- Edit event details, landing pages, and ticket categories.
+- Cancel and delete events.
 
-### 9. Automated Testing
-- Backend: 57 automated tests.
-- Frontend: 23 automated tests.
+### 10. Admin Panel
+
+A separate administration area with independent authentication.
+
+**Admin dashboard:**
+- Platform-wide statistics.
+- Total organizations.
+- Total events.
+- Platform activity overview.
+
+**Organization management:**
+- View all registered organizations.
+- Activate or deactivate organizations.
+- Prevent deactivated organizations from accessing the platform.
+
+**Event moderation:**
+- View all events across organizations.
+- Take down reported or inappropriate events.
+- Provide a reason for taking down an event.
+- Restore previously taken-down events.
+
+### 11. User Experience
+- Responsive interface.
+- Loading states.
+- Empty states.
+- Clear error messages.
+- Client-side and server-side validation.
+- Dedicated organization and administrator login pages.
+
+### 12. Automated Testing
+- Backend: 81 automated tests.
+- Frontend: 45 automated tests.
 - Jest, Supertest, and React Testing Library.
 
 ---
@@ -87,7 +165,7 @@ Create customized event landing pages without writing code.
 | React 19 | Frontend UI |
 | Parcel | Frontend bundler |
 | Tailwind CSS v4 | Styling |
-| Redux Toolkit | Authentication and state management |
+| Redux Toolkit | State management and authentication |
 | React Router | Client-side routing |
 | Node.js | Backend runtime |
 | Express.js | REST API |
@@ -96,14 +174,18 @@ Create customized event landing pages without writing code.
 | bcrypt | Password hashing |
 | JWT | Authentication |
 | Nodemailer | Email notifications |
-| Multer | Image uploads |
+| Multer | File uploads |
+| qrcode | QR-code generation |
+| PDFKit | PDF ticket generation |
 | Jest | Automated testing |
-| Supertest | API testing |
-| React Testing Library | Frontend testing |
+| Supertest | Backend API testing |
+| React Testing Library | Frontend component testing |
 
 ### Why SQLite?
 
-SQLite keeps local development simple because it does not require a separate database server. Sequelize manages the relational data and makes migration to PostgreSQL easier.
+SQLite keeps local development simple because it does not require a separate database server.
+
+Sequelize manages the relational data and makes migration to PostgreSQL easier by changing the database configuration in `src/db.js`.
 
 ---
 
@@ -120,7 +202,7 @@ event-management-platform/
 │   │   ├── middleware/      # Authentication, authorization, uploads
 │   │   └── utils/            # Validators, email, CSV, and helpers
 │   │
-│   ├── uploads/              # Uploaded images
+│   ├── uploads/              # Uploaded images and participant files
 │   ├── .env.example
 │   └── package.json
 │
@@ -142,8 +224,8 @@ event-management-platform/
 
 ### Prerequisites
 
-- Node.js 20 or newer
-- npm
+- Node.js 20 or newer.
+- npm.
 
 ### 1. Clone the Repository
 
@@ -163,7 +245,7 @@ cp .env.example .env
 # Install dependencies
 npm install
 
-# Seed demo data (optional)
+# Seed database with demo data
 npm run seed
 
 # Start development server
@@ -227,21 +309,35 @@ cd frontend
 npm test
 ```
 
+### 5. Updating an Existing Installation
+
+If you are updating an older copy of the project:
+
+```bash
+cd backend
+npm run seed
+```
+
+Restart the backend afterward.
+
+On startup, the server automatically adds newly required database columns while preserving existing data.
+
 ---
 
 ## 🔑 Demo Credentials
 
 After running `npm run seed`, use the following credentials:
 
-| Role | Email | Password |
-|---|---|---|
-| Organization | `demo@techclub.com` | `Demo@1234` |
+| Role | Login Page | Email | Password |
+|---|---|---|---|
+| Organization | `/login` | `demo@techclub.com` | `Demo@1234` |
+| Platform Admin | `/admin/login` | `admin@eventplatform.com` | `Admin@1234` |
 
 **Sample Public Event:**
 
 `http://localhost:1234/event/techfest-2027`
 
-*Note: The admin panel is not implemented, so there is no admin account.*
+*Note: Demo accounts are created automatically by the seed script.*
 
 ---
 
@@ -253,6 +349,13 @@ The application uses SQLite with Sequelize ORM.
 
 ```mermaid
 erDiagram
+    Admin {
+        int id PK
+        string name
+        string email UK
+        string passwordHash
+    }
+
     Organization ||--o{ Event : creates
     Event ||--o{ TicketCategory : has
     Event ||--o{ FormField : asks
@@ -267,6 +370,7 @@ erDiagram
         string passwordHash
         string logoUrl
         text description
+        bool isActive
     }
 
     Event {
@@ -280,7 +384,11 @@ erDiagram
         string endTime
         string mode
         string venue
+        string videoUrl
+        json images
         string status
+        bool takenDown
+        string takedownReason
         bool registrationsClosed
         int maxRegistrations
         date registrationStart
@@ -302,6 +410,7 @@ erDiagram
         string type
         bool required
         json options
+        json validation
         int position
         string systemKey
     }
@@ -326,6 +435,7 @@ The landing page configuration is stored as a single JSON column in the `Event` 
 
 It contains:
 - Heading and tagline.
+- Template selection.
 - Colors and font settings.
 - Ordered landing page sections.
 
@@ -348,6 +458,14 @@ Both the field label and its value are stored. This ensures that previous regist
 
 Additionally, `fullName`, `email`, and `phone` are stored in separate columns for easier searching, filtering, duplicate checking, and email notifications.
 
+**Event Images**
+
+Event images are stored in the event's `images` JSON field, while uploaded files are stored locally in the backend uploads directory.
+
+**Form Validation**
+
+Custom validation rules are stored in the `validation` JSON field of each form field.
+
 ---
 
 ## 🔐 Security
@@ -355,17 +473,20 @@ Additionally, `fullName`, `email`, and `phone` are stored in separate columns fo
 Security is enforced on both the frontend and backend, with the backend being the source of truth.
 
 - **Password Security:** Passwords are hashed using bcrypt. Password hashes are never exposed to the frontend.
-- **JWT Authentication:** Authentication tokens expire after seven days.
+- **JWT Authentication:** Tokens expire after seven days.
+- **Separate Authentication:** Admin and organization logins are independent. Tokens contain role information, preventing organization tokens from accessing admin routes and vice versa.
 - **Organization Isolation:** Every protected event route uses `loadOwnEvent` middleware to verify event ownership.
 - **Access Control:** Organizations cannot access another organization's events or registrations. Unauthorized event access returns `404`.
+- **Admin Authorization:** Admin routes require a valid administrator token.
 - **Input Validation:** All user input is validated on the server. Client-side validation provides additional feedback.
-- **Secure Uploads:** Only JPG, PNG, WEBP, and GIF images are allowed. SVG uploads are blocked, filenames are randomized, and file size is limited to 2 MB.
+- **Secure Uploads:** Image uploads accept JPG, PNG, WEBP, and GIF formats. SVG uploads are blocked. Filenames are randomized, and the file size is limited to 2 MB.
+- **Participant File Uploads:** Registration file fields accept images and PDFs up to 2 MB. Uploaded files receive random filenames, and submitted answers are accepted only when they reference files inside the uploads directory.
 - **Landing Page Sanitization:** Only supported section types, valid hexadecimal colors, and safe links are accepted.
 - **CSV Protection:** Spreadsheet formula injection is prevented during CSV export.
 - **Security Headers:** Helmet is used to configure HTTP security headers.
 - **CORS Protection:** Requests are restricted to the configured `CLIENT_URL`.
-- **Rate Limiting:** Login, registration, and public registration endpoints are rate-limited.
-- **Environment Variables:** Sensitive configuration is stored in `.env`, which is excluded from Git.
+- **Rate Limiting:** Login, sign-up, and public registration endpoints are rate-limited.
+- **Environment Variables:** Sensitive configuration is stored in `.env`, which is excluded from Git. An `.env.example` file is provided.
 
 ---
 
@@ -375,9 +496,9 @@ Security is enforced on both the frontend and backend, with the backend being th
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| POST | `/api/auth/register` | Public | Create organization account |
+| POST | `/api/auth/register` | Public | Register organization |
 | POST | `/api/auth/login` | Public | Organization login |
-| GET | `/api/auth/me` | Organization | Get authenticated user |
+| GET | `/api/auth/me` | Organization | Get authenticated organization |
 
 ### Dashboard
 
@@ -417,7 +538,18 @@ Security is enforced on both the frontend and backend, with the backend being th
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| POST | `/api/uploads` | Organization | Upload image |
+| POST | `/api/uploads` | Organization | Upload images |
+
+### Admin APIs
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `/api/admin/login` | Public | Admin login |
+| GET | `/api/admin/overview` | Admin | Platform statistics |
+| GET | `/api/admin/organizations` | Admin | List organizations |
+| PATCH | `/api/admin/organizations/:id/status` | Admin | Activate/deactivate organization |
+| GET | `/api/admin/events` | Admin | List all events |
+| PATCH | `/api/admin/events/:id/takedown` | Admin | Take down or restore event |
 
 ### Public Event APIs
 
@@ -426,6 +558,8 @@ Security is enforced on both the frontend and backend, with the backend being th
 | GET | `/api/public/events/:slug` | Public | Get published event |
 | POST | `/api/public/events/:slug/register` | Public | Register for event |
 | GET | `/api/public/registrations/:code` | Public | Get registration confirmation |
+| GET | `/api/public/registrations/:code/ticket` | Public | Download PDF ticket |
+| POST | `/api/public/uploads` | Public | Upload registration files |
 
 **Supported Event Status Actions:**
 
@@ -452,30 +586,11 @@ Security is enforced on both the frontend and backend, with the backend being th
 11. Event slugs are generated from the event name during creation and remain unchanged.
 12. Ticket categories with existing registrations cannot be deleted.
 13. Ticket quantities cannot be reduced below the number of participants already registered.
-
----
-
-## ⚠️ Current Limitations
-
-The following features are not included in the current version:
-
-- Admin panel.
-- QR-code ticket downloads.
-- Drag-and-drop landing page builder.
-- Multiple landing page templates.
-- Registrations-over-time analytics chart.
-- File-upload fields in registration forms.
-- Multiple event images and promotional videos.
-- Custom field validation rules (minimum/maximum values).
-- Forgot password functionality.
-
-### Known Technical Limitations
-
-- Participant lists are not paginated. Performance may decrease with thousands of registrations.
-- JWT tokens are stored in `localStorage`. HttpOnly cookies would provide better protection against token theft through XSS.
-- Uploaded images remain in `backend/uploads` even after their associated event or image is deleted.
-- SQLite is suitable for a single-server deployment. PostgreSQL is recommended for higher concurrency.
-- Cancelled and unpublished events appear as not found on their public pages.
+14. QR codes contain the registration ID. At the event entrance, organizers can search for this ID in the Participants tab.
+15. Deactivated organizations cannot log in, existing sessions stop working, and their public event pages are hidden. Reactivating an organization restores access.
+16. Taken-down events are hidden from the public and cannot be published again until an administrator restores them. The organizer can see the takedown reason.
+17. Gallery and Promotional Video sections display the images and video link saved in the event Details tab.
+18. Participant file uploads are limited to images and PDFs up to 2 MB.
 
 ---
 
@@ -485,11 +600,25 @@ Automated tests are included for both frontend and backend functionality.
 
 | Area | Testing Tool | Tests |
 |---|---|---:|
-| Backend | Jest + Supertest | 57 |
-| Frontend | Jest + React Testing Library | 23 |
-| **Total** | | **80** |
+| Backend | Jest + Supertest | 81 |
+| Frontend | Jest + React Testing Library | 45 |
+| **Total** | | **126** |
 
 Tests cover core functionality, API behavior, validation, access control, and UI components.
+
+---
+
+## ⚠️ Known Issues & Limitations
+
+- Participant lists are not paginated. Performance may decrease with thousands of registrations.
+- JWT tokens are stored in `localStorage`. HttpOnly cookies would provide better protection against token theft through XSS.
+- Uploaded files remain in `backend/uploads` even after their associated event or image is deleted. Participant files uploaded but never submitted also remain.
+- SQLite is suitable for a single-server deployment. PostgreSQL is recommended for higher concurrency.
+- Cancelled and unpublished events appear as not found on their public pages.
+- Forgot password and account recovery are not implemented.
+- Confirmation emails are plain text and contain the registration ID.
+- QR tickets are available on the confirmation page and as downloadable PDFs. PDF tickets are not attached to confirmation emails.
+- The admin account is created through `npm run seed`. There is currently no interface for creating additional administrators.
 
 ---
 
@@ -497,19 +626,18 @@ Tests cover core functionality, API behavior, validation, access control, and UI
 
 Potential improvements for future versions include:
 
-- Admin dashboard and platform-wide management.
-- QR-code-based ticket generation and verification.
-- Drag-and-drop page building.
-- Additional landing page templates.
-- Advanced registration analytics.
-- Pagination and performance optimization.
+- Pagination and performance optimization for large registration lists.
 - Secure HttpOnly cookie-based authentication.
-- Cloud-based image storage.
+- Cloud-based image and document storage.
 - PostgreSQL support for production deployments.
 - Forgot password and account recovery.
+- Additional administrator management functionality.
+- QR-code scanning and automated ticket verification at event entrances.
+- Email attachments for downloadable PDF tickets.
+- Advanced event analytics and reporting.
 
 ---
 
 ## 📄 License
 
-This project is currently available for personal and educational use. Add an appropriate license before distributing or publishing it as an open-source project.
+Add an appropriate license before distributing or publishing this project as an open-source repository.

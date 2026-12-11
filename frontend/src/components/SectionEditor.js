@@ -75,6 +75,15 @@ const SectionEditor = ({ section, onChange }) => {
         );
     }
 
+    if (type === "gallery" || type === "video") {
+        return (
+            <p className="text-sm text-gray-500">
+                This section shows the {type === "gallery" ? "images" : "video link"} from the <strong>Details</strong> tab. Edit them
+                there. Use the heading above and the arrows or drag handle to place it on the page.
+            </p>
+        );
+    }
+
     if (type === "venue") {
         return (
             <InputField

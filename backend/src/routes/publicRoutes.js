@@ -1,6 +1,7 @@
 const express = require("express");
 const rateLimit = require("express-rate-limit");
-const { getPublicEvent, registerForEvent, getRegistration } = require("../controllers/publicController");
+const { getPublicEvent, registerForEvent, getRegistration, downloadTicket, uploadAnswerFile } = require("../controllers/publicController");
+const { uploadDocument } = require("../middleware/upload");
 
 const router = express.Router();
 
@@ -15,5 +16,7 @@ const registerLimiter = rateLimit({
 router.get("/events/:slug", getPublicEvent);
 router.post("/events/:slug/register", registerLimiter, registerForEvent);
 router.get("/registrations/:code", getRegistration);
+router.get("/registrations/:code/ticket", downloadTicket);
+router.post("/uploads", registerLimiter, uploadDocument.single("file"), uploadAnswerFile);
 
 module.exports = router;

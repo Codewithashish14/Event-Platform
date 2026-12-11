@@ -30,3 +30,26 @@ export const imageUrl = (path) => {
     if (!path) return "";
     return path.startsWith("/uploads") ? API_URL + path : path;
 };
+
+// Turns a YouTube or Vimeo link into an address that can be shown inside the page.
+// Returns "" for any other link (we then show a normal link instead).
+export const getVideoEmbedUrl = (link) => {
+    if (!link) return "";
+
+    const youtube = link.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+    if (youtube) return `https://www.youtube.com/embed/${youtube[1]}`;
+
+    const vimeo = link.match(/vimeo\.com\/(\d+)/);
+    if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
+
+    return "";
+};
+
+// "REG-ABCD" style names -> initials for avatars: "Asha Verma" -> "AV"
+export const getInitials = (name = "") =>
+    name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((word) => word[0].toUpperCase())
+        .join("");

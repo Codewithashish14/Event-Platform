@@ -1,4 +1,5 @@
 const multer = require("multer");
+const { IMAGE_ERROR, DOCUMENT_ERROR } = require("./upload");
 
 // Unknown /api/... URL
 const notFound = (req, res) => {
@@ -14,7 +15,7 @@ const errorHandler = (err, req, res, next) => {
     if (err instanceof multer.MulterError) {
         status = 400;
         message = err.code === "LIMIT_FILE_SIZE" ? "Image is too large. Maximum size is 2 MB." : err.message;
-    } else if (err.message === "Only JPG, PNG, WEBP or GIF images are allowed.") {
+    } else if (err.message === IMAGE_ERROR || err.message === DOCUMENT_ERROR) {
         status = 400;
     } else if (err.type === "entity.parse.failed") {
         status = 400;

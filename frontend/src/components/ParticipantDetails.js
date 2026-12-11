@@ -1,4 +1,4 @@
-import { formatDateTime } from "../utils/formatters";
+import { formatDateTime, imageUrl } from "../utils/formatters";
 import Button from "./Button";
 
 // A pop-up with everything one participant submitted
@@ -22,7 +22,15 @@ const ParticipantDetails = ({ registration, onClose }) => {
                         <div key={index} className="py-2 border-b border-gray-100">
                             <dt className="text-gray-500">{answer.label}</dt>
                             <dd className="font-medium break-words">
-                                {Array.isArray(answer.value) ? answer.value.join(", ") : answer.value}
+                                {Array.isArray(answer.value) ? (
+                                    answer.value.join(", ")
+                                ) : String(answer.value).startsWith("/uploads/") ? (
+                                    <a href={imageUrl(answer.value)} target="_blank" rel="noreferrer" className="text-indigo-600 underline">
+                                        View uploaded file
+                                    </a>
+                                ) : (
+                                    answer.value
+                                )}
                             </dd>
                         </div>
                     ))}

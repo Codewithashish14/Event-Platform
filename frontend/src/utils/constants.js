@@ -26,6 +26,8 @@ export const EMPTY_EVENT = {
     contactPhone: "",
     bannerUrl: "",
     logoUrl: "",
+    images: [],
+    videoUrl: "",
 };
 
 export const FIELD_TYPES = [
@@ -38,6 +40,7 @@ export const FIELD_TYPES = [
     { value: "radio", label: "Radio buttons" },
     { value: "checkbox", label: "Checkboxes" },
     { value: "date", label: "Date" },
+    { value: "file", label: "File upload" },
 ];
 
 export const CHOICE_TYPES = ["dropdown", "radio", "checkbox"];
@@ -70,7 +73,15 @@ export const SECTION_TITLES = {
     venue: "Venue Details",
     faqs: "FAQs",
     contact: "Contact Information",
+    gallery: "Gallery",
+    video: "Promo Video",
 };
+
+export const TEMPLATES = [
+    { value: "classic", label: "Classic", description: "Full-width banner with centered title." },
+    { value: "modern", label: "Modern", description: "Split header and card-style sections." },
+    { value: "minimal", label: "Minimal", description: "Clean, text-first and left aligned." },
+];
 
 export const STATUS_LABELS = {
     draft: "Draft",

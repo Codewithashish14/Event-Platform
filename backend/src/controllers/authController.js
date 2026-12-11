@@ -8,7 +8,7 @@ const { removeUploadedFile } = require("../middleware/upload");
 const { isEmail, isPhone, cleanText } = require("../utils/validators");
 
 const createToken = (organization) =>
-    jwt.sign({ id: organization.id }, config.jwtSecret, { expiresIn: config.jwtExpiresIn });
+    jwt.sign({ id: organization.id, role: "organization" }, config.jwtSecret, { expiresIn: config.jwtExpiresIn });
 
 // POST /api/auth/register  (multipart form, because it can include a logo file)
 const register = asyncHandler(async (req, res) => {
@@ -56,6 +56,7 @@ const login = asyncHandler(async (req, res) => {
 
     // Same message for "no such email" and "wrong password", so attackers learn nothing
     if (!passwordMatches) throw new AppError(401, "Invalid email or password.");
+    if (!organization.isActive) throw new AppError(403, "Your account has been deactivated. Please contact the platform admin.");
 
     res.json({ token: createToken(organization), organization: organization.toSafeJSON() });
 });

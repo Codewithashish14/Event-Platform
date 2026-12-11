@@ -16,6 +16,8 @@ const isEmpty = (value) =>
     (typeof value === "string" && value.trim() === "") ||
     (Array.isArray(value) && value.length === 0);
 
+const isHttpUrl = (value) => /^https?:\/\/\S+$/.test(value);
+
 // Turns anything into a trimmed string with a maximum length
 const cleanText = (value, maxLength = 255) =>
     typeof value === "string" ? value.trim().slice(0, maxLength) : "";
@@ -27,4 +29,4 @@ const cleanUrl = (value) => {
     return isAllowed ? url : "";
 };
 
-module.exports = { isEmail, isPhone, isDateString, isTimeString, isEmpty, cleanText, cleanUrl };
+module.exports = { isEmail, isPhone, isDateString, isTimeString, isHttpUrl, isEmpty, cleanText, cleanUrl };

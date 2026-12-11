@@ -3,6 +3,7 @@ const Event = require("./Event");
 const TicketCategory = require("./TicketCategory");
 const FormField = require("./FormField");
 const Registration = require("./Registration");
+const Admin = require("./Admin");
 
 // Organization 1 --- * Event
 Organization.hasMany(Event, { foreignKey: "organizationId", as: "events", onDelete: "CASCADE" });
@@ -24,4 +25,4 @@ Registration.belongsTo(Event, { foreignKey: "eventId", as: "event" });
 TicketCategory.hasMany(Registration, { foreignKey: "ticketCategoryId", as: "registrations", onDelete: "CASCADE" });
 Registration.belongsTo(TicketCategory, { foreignKey: "ticketCategoryId", as: "ticketCategory" });
 
-module.exports = { Organization, Event, TicketCategory, FormField, Registration };
+module.exports = { Admin, Organization, Event, TicketCategory, FormField, Registration };

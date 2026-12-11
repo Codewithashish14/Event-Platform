@@ -3,6 +3,7 @@ import { EVENT_CATEGORIES, EMPTY_EVENT } from "../utils/constants";
 import { validateEventForm } from "../utils/validateForm";
 import InputField from "./InputField";
 import ImageUpload from "./ImageUpload";
+import GalleryUpload from "./GalleryUpload";
 import Button from "./Button";
 import Alert from "./Alert";
 
@@ -12,7 +13,7 @@ const STEP_TITLES = ["Basic details", "Date & venue", "Media & contact"];
 const STEP_FIELDS = [
     ["name", "category", "description"],
     ["date", "startTime", "endTime", "mode", "venue"],
-    ["organizerName", "contactEmail", "contactPhone", "bannerUrl", "logoUrl"],
+    ["organizerName", "contactEmail", "contactPhone", "bannerUrl", "logoUrl", "images", "videoUrl"],
 ];
 
 // Keeps only the form fields and turns null (empty database values) into ""
@@ -21,6 +22,7 @@ const buildInitialValues = (initialValues) => {
     Object.keys(EMPTY_EVENT).forEach((key) => {
         if (initialValues[key] !== null && initialValues[key] !== undefined) result[key] = initialValues[key];
     });
+    result.images = [...result.images];
     return result;
 };
 
@@ -143,6 +145,8 @@ const EventForm = ({ initialValues, onSubmit, submitLabel, stepByStep = false })
                     </div>
                     <ImageUpload label="Event banner" value={values.bannerUrl} onChange={(url) => setValues({ ...values, bannerUrl: url })} />
                     <ImageUpload label="Event logo" value={values.logoUrl} onChange={(url) => setValues({ ...values, logoUrl: url })} />
+                    <GalleryUpload label="More event images" images={values.images} onChange={(images) => setValues({ ...values, images })} />
+                    <InputField label="Promotional video link (optional)" name="videoUrl" value={values.videoUrl} onChange={handleChange} error={errors.videoUrl} placeholder="https://www.youtube.com/watch?v=..." />
                 </div>
             )}
 
@@ -156,9 +160,11 @@ const EventForm = ({ initialValues, onSubmit, submitLabel, stepByStep = false })
                 )}
 
                 {stepByStep && !isLastStep ? (
-                    <Button onClick={handleNext}>Next</Button>
+                    <Button key="next-button" onClick={handleNext}>
+                        Next
+                    </Button>
                 ) : (
-                    <Button type="submit" disabled={submitting}>
+                    <Button key="submit-button" type="submit" disabled={submitting}>
                         {submitting ? "Saving..." : submitLabel}
                     </Button>
                 )}

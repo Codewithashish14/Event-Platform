@@ -15,17 +15,17 @@ const Header = () => {
 
     return (
         <header className="bg-white shadow-sm">
-            <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 p-4">
+            <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 p-4">
                 <Link to="/" className="text-xl font-bold text-indigo-600">
                     EventPlatform
                 </Link>
 
-                <nav className="flex flex-wrap items-center gap-4 text-sm">
+                <nav className="flex items-center gap-3 sm:gap-4 text-sm">
                     {token ? (
                         <>
                             <Link to="/dashboard">Dashboard</Link>
                             <Link to="/events/new">Create Event</Link>
-                            <span className="flex items-center gap-2 font-medium">
+                            <span className="hidden md:flex items-center gap-2 font-medium">
                                 {organization?.logoUrl && (
                                     <img src={imageUrl(organization.logoUrl)} alt="" className="w-7 h-7 rounded-full object-cover" />
                                 )}

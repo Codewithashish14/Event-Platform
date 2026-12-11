@@ -64,7 +64,7 @@ describe("Landing page editor", () => {
 
         fireEvent.click(screen.getAllByRole("button", { name: "Remove" })[0]);
 
-        expect(screen.queryByDisplayValue("About the Event")).not.toBeInTheDocument();
+        expect(screen.queryByRole("button", { name: "Drag About the Event" })).not.toBeInTheDocument();
     });
 });
 

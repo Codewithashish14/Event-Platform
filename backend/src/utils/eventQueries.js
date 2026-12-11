@@ -35,6 +35,8 @@ const buildPublicEvent = async (event) => {
         contactPhone: event.contactPhone,
         bannerUrl: event.bannerUrl,
         logoUrl: event.logoUrl,
+        images: event.images || [],
+        videoUrl: event.videoUrl,
         status: event.status,
         landingPage: event.landingPage,
         formFields: event.formFields.map((field) => ({
@@ -43,6 +45,7 @@ const buildPublicEvent = async (event) => {
             type: field.type,
             required: field.required,
             options: field.options,
+            validation: field.validation || {},
         })),
         ticketCategories: availability.ticketCategories,
         registration: {

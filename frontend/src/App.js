@@ -19,6 +19,9 @@ import Participants from "./components/Participants";
 import EventPreview from "./components/EventPreview";
 import PublicEvent from "./components/PublicEvent";
 import RegistrationConfirmation from "./components/RegistrationConfirmation";
+import AdminLogin from "./components/AdminLogin";
+import AdminProtectedRoute from "./components/AdminProtectedRoute";
+import AdminDashboard from "./components/AdminDashboard";
 import Error from "./components/Error";
 
 // Page layout used by all organizer pages: header on top, content below
@@ -73,6 +76,14 @@ const appRouter = createBrowserRouter([
                 ],
             },
         ],
+    },
+
+    // Platform admin (separate login, no organizer header)
+    { path: "/admin/login", element: <AdminLogin />, errorElement: <Error /> },
+    {
+        element: <AdminProtectedRoute />,
+        errorElement: <Error />,
+        children: [{ path: "/admin", element: <AdminDashboard /> }],
     },
 
     // Full-screen preview (no header)

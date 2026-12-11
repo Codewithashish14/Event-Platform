@@ -8,6 +8,8 @@ const Organization = sequelize.define("Organization", {
     passwordHash: { type: DataTypes.STRING, allowNull: false },
     logoUrl: { type: DataTypes.STRING },
     description: { type: DataTypes.TEXT },
+    // The platform admin can deactivate an organization
+    isActive: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: true },
 });
 
 // Never send the password hash to the browser

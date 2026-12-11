@@ -4,9 +4,11 @@ import { apiRequest } from "../utils/api";
 import useFetch from "../utils/useFetch";
 import { formatDate, formatTime } from "../utils/formatters";
 import StatCard from "./StatCard";
+import RegistrationsChart from "./RegistrationsChart";
 import Button from "./Button";
 import Alert from "./Alert";
 import Loader from "./Loader";
+import Icon from "./Icon";
 
 const EventOverview = () => {
     const { event, reloadEvent } = useOutletContext();
@@ -41,8 +43,21 @@ const EventOverview = () => {
         }
     };
 
+    // The clipboard can be blocked by the browser (for example on a non-secure address),
+    // so we catch the error and use an older method as a backup.
     const handleCopyLink = async () => {
-        await navigator.clipboard.writeText(publicUrl);
+        try {
+            await navigator.clipboard.writeText(publicUrl);
+        } catch (error) {
+            const textBox = document.createElement("textarea");
+            textBox.value = publicUrl;
+            document.body.appendChild(textBox);
+            textBox.select();
+            const copied = document.execCommand("copy");
+            document.body.removeChild(textBox);
+
+            if (!copied) return setMessage({ type: "error", text: `Could not copy. Copy it manually: ${publicUrl}` });
+        }
         setMessage({ type: "success", text: "Public link copied." });
     };
 
@@ -64,7 +79,7 @@ const EventOverview = () => {
                         </a>
                     </p>
                 ) : (
-                    <p className="text-sm mt-2 text-gray-500">The public link works only when the event is published.</p>
+                    <p className="text-sm mt-2 text-gray-500">The public link works only when the event is published. Use "Publish event" below.</p>
                 )}
             </div>
 
@@ -76,6 +91,14 @@ const EventOverview = () => {
 
                 {isPublished ? (
                     <>
+                        <a
+                            href={publicUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white hover:bg-indigo-700"
+                        >
+                            <Icon name="external" className="w-4 h-4" /> View public page
+                        </a>
                         <Button variant="secondary" onClick={handleCopyLink}>
                             Copy public link
                         </Button>
@@ -119,6 +142,11 @@ const EventOverview = () => {
                             <StatCard label="Total registrations" value={stats.totalRegistrations} />
                             <StatCard label="Seats remaining" value={stats.seatsRemaining} />
                             <StatCard label="Event limit" value={stats.maxRegistrations || "No limit"} />
+                        </div>
+
+                        <div className="bg-white border border-gray-200 rounded-lg p-4 mb-4">
+                            <h3 className="font-bold mb-3">Registrations over time</h3>
+                            <RegistrationsChart data={stats.registrationsOverTime} />
                         </div>
 
                         <div className="bg-white border border-gray-200 rounded-lg overflow-x-auto">

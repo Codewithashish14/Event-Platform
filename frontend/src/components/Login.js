@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { useDispatch } from "react-redux";
 import { apiRequest } from "../utils/api";
 import { loginUser } from "../utils/authSlice";
@@ -16,6 +16,7 @@ const Login = () => {
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
 
     const handleChange = (e) => {
         setValues({ ...values, [e.target.name]: e.target.value });
@@ -44,7 +45,9 @@ const Login = () => {
     return (
         <div className="max-w-md mx-auto bg-white border border-gray-200 rounded-lg shadow-sm p-6 mt-8">
             <h1 className="text-2xl font-bold mb-4">Login</h1>
-            <Alert type="error">{formError}</Alert>
+            <Alert type="error">
+                {formError || (searchParams.get("deactivated") && "Your account has been deactivated. Please contact the platform admin.")}
+            </Alert>
 
             <form onSubmit={handleSubmit} noValidate>
                 <InputField label="Email" name="email" type="email" value={values.email} onChange={handleChange} error={errors.email} />
@@ -59,6 +62,9 @@ const Login = () => {
                 <Link to="/signup" className="text-indigo-600 underline">
                     Create an organization account
                 </Link>
+            </p>
+            <p className="text-xs text-center mt-3 text-gray-500">
+                <Link to="/admin/login">Platform admin login</Link>
             </p>
         </div>
     );

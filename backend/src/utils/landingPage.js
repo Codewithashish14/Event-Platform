@@ -8,7 +8,12 @@ const SECTION_TITLES = {
     venue: "Venue Details",
     faqs: "FAQs",
     contact: "Contact Information",
+    gallery: "Gallery",
+    video: "Promo Video",
 };
+
+// Gallery and video sections show the images / video link saved in the event details
+const TEMPLATES = ["classic", "modern", "minimal"];
 
 // System fonts only, so nothing extra has to be downloaded
 const FONTS = [
@@ -41,6 +46,8 @@ const createDefaultLandingPage = (event) => ({
             title: SECTION_TITLES.contact,
             content: { text: "", email: event.contactEmail, phone: event.contactPhone || "" },
         },
+        ...(event.images && event.images.length > 0 ? [{ type: "gallery", title: SECTION_TITLES.gallery, content: {} }] : []),
+        ...(event.videoUrl ? [{ type: "video", title: SECTION_TITLES.video, content: {} }] : []),
     ],
 });
 
@@ -125,7 +132,7 @@ const sanitizeLandingPage = (input) => {
     }
 
     return {
-        template: "classic",
+        template: TEMPLATES.includes(page.template) ? page.template : "classic",
         heading: cleanText(page.heading, 150),
         tagline: cleanText(page.tagline, 300),
         bannerUrl: cleanUrl(page.bannerUrl),
@@ -139,4 +146,4 @@ const sanitizeLandingPage = (input) => {
     };
 };
 
-module.exports = { SECTION_TITLES, FONTS, createDefaultLandingPage, sanitizeLandingPage };
+module.exports = { TEMPLATES, SECTION_TITLES, FONTS, createDefaultLandingPage, sanitizeLandingPage };

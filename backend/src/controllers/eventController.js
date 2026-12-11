@@ -8,7 +8,7 @@ const { todayString } = require("../utils/dates");
 const { createDefaultLandingPage } = require("../utils/landingPage");
 const { createDefaultFormFields } = require("../utils/formFieldRules");
 const { findEventWithDetails, buildPublicEvent } = require("../utils/eventQueries");
-const { isEmail, isPhone, isDateString, isTimeString, cleanText, cleanUrl } = require("../utils/validators");
+const { isEmail, isPhone, isDateString, isTimeString, isHttpUrl, cleanText, cleanUrl } = require("../utils/validators");
 
 // Checks the event form. Returns { values, errors }
 const validateEventInput = (body, { checkDateIsFuture }) => {
@@ -26,6 +26,8 @@ const validateEventInput = (body, { checkDateIsFuture }) => {
         contactPhone: cleanText(body.contactPhone, 30),
         bannerUrl: cleanUrl(body.bannerUrl),
         logoUrl: cleanUrl(body.logoUrl),
+        images: (Array.isArray(body.images) ? body.images : []).map(cleanUrl).filter(Boolean).slice(0, 6),
+        videoUrl: cleanText(body.videoUrl, 300),
     };
 
     const errors = {};
@@ -43,6 +45,8 @@ const validateEventInput = (body, { checkDateIsFuture }) => {
     if (!values.organizerName) errors.organizerName = "Organizer name is required.";
     if (!isEmail(values.contactEmail)) errors.contactEmail = "Please enter a valid contact email.";
     if (values.contactPhone && !isPhone(values.contactPhone)) errors.contactPhone = "Please enter a valid phone number.";
+
+    if (values.videoUrl && !isHttpUrl(values.videoUrl)) errors.videoUrl = "Enter a full link starting with https://";
 
     return { values, errors };
 };
@@ -128,6 +132,7 @@ const updateStatus = asyncHandler(async (req, res) => {
 
     if (action === "publish") {
         if (event.status === "cancelled") throw new AppError(400, "A cancelled event cannot be published.");
+        if (event.takenDown) throw new AppError(400, "This event was taken down by the platform admin and cannot be published.");
         const ticketCount = await TicketCategory.count({ where: { eventId: event.id } });
         if (ticketCount === 0) throw new AppError(400, "Add at least one ticket category before publishing.");
         await event.update({ status: "published" });

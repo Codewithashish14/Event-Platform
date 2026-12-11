@@ -1,5 +1,5 @@
 const sequelize = require("../db");
-const { Event, Registration, TicketCategory } = require("../models");
+const { Event, Organization, Registration, TicketCategory } = require("../models");
 const AppError = require("../utils/AppError");
 const asyncHandler = require("../utils/asyncHandler");
 const createRegistrationCode = require("../utils/registrationCode");
@@ -7,11 +7,15 @@ const { sendRegistrationEmail } = require("../utils/email");
 const { getAvailability, getRegistrationStatus } = require("../utils/availability");
 const { findEventWithDetails, buildPublicEvent } = require("../utils/eventQueries");
 const { validateAnswers } = require("../utils/formFieldRules");
+const { createQrDataUrl, sendTicketPdf } = require("../utils/ticket");
 
-// Only published events are visible to the public
+// Only published events are visible to the public.
+// Events taken down by the admin, or owned by a deactivated organization, are hidden too.
 const findPublishedEvent = async (slug) => {
-    const event = await findEventWithDetails({ slug, status: "published" });
-    if (!event) throw new AppError(404, "This event was not found or is not available.");
+    const event = await findEventWithDetails({ slug, status: "published", takenDown: false });
+    const organization = event && (await Organization.findByPk(event.organizationId));
+
+    if (!event || !organization.isActive) throw new AppError(404, "This event was not found or is not available.");
     return event;
 };
 
@@ -86,16 +90,33 @@ const registerForEvent = asyncHandler(async (req, res) => {
     res.status(201).json({ registrationCode: result.registration.registrationCode });
 });
 
-// GET /api/public/registrations/:code   (for the confirmation page)
-const getRegistration = asyncHandler(async (req, res) => {
+const findRegistrationByCode = async (code) => {
     const registration = await Registration.findOne({
-        where: { registrationCode: req.params.code },
+        where: { registrationCode: code },
         include: [
             { model: Event, as: "event" },
             { model: TicketCategory, as: "ticketCategory", attributes: ["name"] },
         ],
     });
     if (!registration) throw new AppError(404, "Registration not found.");
+    return registration;
+};
+
+// GET /api/public/registrations/:code/ticket   (downloads the PDF ticket with a QR code)
+const downloadTicket = asyncHandler(async (req, res) => {
+    const registration = await findRegistrationByCode(req.params.code);
+    await sendTicketPdf(res, { registration, event: registration.event, ticketName: registration.ticketCategory.name });
+});
+
+// POST /api/public/uploads   (a participant uploads a file for a "file" form field)
+const uploadAnswerFile = (req, res) => {
+    if (!req.file) throw new AppError(400, "Please choose a file.");
+    res.status(201).json({ url: `/uploads/${req.file.filename}` });
+};
+
+// GET /api/public/registrations/:code   (for the confirmation page)
+const getRegistration = asyncHandler(async (req, res) => {
+    const registration = await findRegistrationByCode(req.params.code);
 
     const { event } = registration;
     res.json({
@@ -105,6 +126,7 @@ const getRegistration = asyncHandler(async (req, res) => {
             email: registration.email,
             ticketName: registration.ticketCategory.name,
             createdAt: registration.createdAt,
+            qrDataUrl: await createQrDataUrl(registration.registrationCode),
             event: {
                 name: event.name,
                 slug: event.slug,
@@ -118,4 +140,4 @@ const getRegistration = asyncHandler(async (req, res) => {
     });
 });
 
-module.exports = { getPublicEvent, registerForEvent, getRegistration };
+module.exports = { getPublicEvent, registerForEvent, getRegistration, downloadTicket, uploadAnswerFile };

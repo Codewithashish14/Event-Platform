@@ -20,9 +20,14 @@ const Event = sequelize.define("Event", {
     contactPhone: { type: DataTypes.STRING },
     bannerUrl: { type: DataTypes.STRING },
     logoUrl: { type: DataTypes.STRING },
+    images: { type: DataTypes.JSON }, // extra gallery images: ["/uploads/a.jpg", ...]
+    videoUrl: { type: DataTypes.STRING }, // promotional video link
 
     // draft | published | unpublished | cancelled
     status: { type: DataTypes.STRING, allowNull: false, defaultValue: "draft" },
+    // Set by the platform admin for reported or inappropriate events
+    takenDown: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+    takedownReason: { type: DataTypes.STRING },
     registrationsClosed: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
 
     // Registration rules (null means "no limit" / "no date")

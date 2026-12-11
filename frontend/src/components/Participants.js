@@ -49,7 +49,7 @@ const Participants = () => {
     };
 
     const hasFilters = Object.values(appliedFilters).some((value) => value !== "");
-    const inputClass = "rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white";
+    const inputClass = "h-10 rounded-lg border border-gray-300 px-3 text-sm bg-white text-gray-900";
 
     return (
         <div>

@@ -7,6 +7,7 @@ import { validateSignup } from "../utils/validateForm";
 import InputField from "./InputField";
 import Button from "./Button";
 import Alert from "./Alert";
+import FilePicker from "./FilePicker";
 
 const Signup = () => {
     const [values, setValues] = useState({
@@ -84,10 +85,8 @@ const Signup = () => {
                 <InputField label="Description (optional)" name="description" as="textarea" value={values.description} onChange={handleChange} error={errors.description} />
 
                 <div className="mb-4">
-                    <label htmlFor="logo" className="block text-sm font-medium mb-1">
-                        Logo (optional)
-                    </label>
-                    <input id="logo" type="file" accept="image/*" onChange={handleLogoChange} className="text-sm" />
+                    <p className="block text-sm font-medium mb-1">Logo (optional)</p>
+                    <FilePicker label="Logo (optional)" buttonText="Choose logo" accept="image/*" onChange={handleLogoChange} fileName={logo ? logo.name : ""} />
                     {errors.logo && <p className="text-red-600 text-sm mt-1">{errors.logo}</p>}
                 </div>
 

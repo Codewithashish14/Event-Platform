@@ -15,7 +15,7 @@ const EventPreview = () => {
 
     return (
         <div>
-            <div className="sticky top-0 z-40 bg-gray-900 text-white text-sm p-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-gray-900 text-white text-sm p-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="flex items-center gap-2">
                     Preview - only you can see this <StatusBadge status={data.event.status} />
                 </span>
